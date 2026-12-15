@@ -1,0 +1,11 @@
+What are Immutable Collections?
+An immutable collection is a collection whose contents cannot be modified after its creation.
+
+In Java, we can create immutable collections using factory methods introduced in Java 9.
+
+List methods shown in the diagram:
+- add(E)
+- clear()
+- isEmpty()
+- remove(E)
+- size()

@@ -1,0 +1,351 @@
+thenRun()
+RETURN TYPE-Void
+USE CASE-when you want to perform a side effect after a task completes,without using its result 
+DESCRIPTIVR-execute a task after the previous one completes ,no result needed
+
+supplyAsync
+    ↓
+Exception thrown
+    ↓
+thenApply (Skipped due to exception)
+    ↓
+exceptionally
+    ↓
+Returns Recovered
+    ↓
+thenApply
+    ↓
+Returns Recovered and transformed
+    ↓
+Final Result
+
+parallesim
+Parallelism means doing multiple tasks at the same time using multiple CPU cores.
+
+fork joints
+ForkJoin is a Java framework used to divide a big task into smaller tasks, execute them in parallel, and combine their results.
+
+Evolution of Java Java 9 to Java 21:
+-Java continuously evolves to improve developer productivity.
+-Modern Java introduces simplified syntax and powerful language features.
+-Reduces boilerplate code and improves code readability.
+-Provides better support for modern application development.
+-Maintains Java's platform independence and strong type safety.
+
+Java 9 - 21: Key Features Overview
+Java 9-Immutable Collection Factory Methods (List.of(), Map.of(0)
+Java 10-Local Variable Type Inference (var)
+Java 11-New String Methods (isBlank(), lines(), repeat(), strip())
+Java 14-Switch Expressions
+Java 15-Text Blocks (Multiline Strings)
+Java 16-Records, Pattern Matching for instanceof
+Java 17-Sealed Classes
+Java 21-Pattern Matching for switch
+
+var
+key concepts:
+-introduced on java10
+-known as local variable type inference.
+-compiler identifies the datatyoe automatically
+-reduces repetitive type declarations
+-java remains a statically typed language
+
+TEXT BLOCKS - JAVA15
+Text block allow developers to create multiline string literals without using multiple concatenation operators or newline esxape charaters.
+key concepts:
+-introduces in java 15 as a permanent features-use three double quoatation marks(""").
+-improves readability of multiline strings.
+-reduces unnecessary escape characters
+-useful for structured text and formatted content.
+
+SWITCH EXPRESSIONS -JAVA14
+Switch Expressions allow developers to return values directly frm switch construccts instead of using separate variables and assignments.
+key concepts:
+-introduced in java12 as a preview
+-became permanent in java 14
+-use arroe syntax(->).
+-reduces unnecessary break statements.
+-supports returning values directly.
+-helps prevent accidental fall through.
+----------------------------------------------------------------------------------
+CompletableFuture Chaining
+
+CompletableFuture chaining allows multiple operations to be
+connected and executed one after another. The result of one
+operation can be passed to the next operation for further
+processing. It helps organize asynchronous tasks without
+manually managing each operation. Common chaining methods
+include thenApply(), thenAccept(), and thenRun().
+
+------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

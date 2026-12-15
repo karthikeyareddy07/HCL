@@ -1,0 +1,20 @@
+What is Concurrency?
+- Concurrency is the ability of a program to handle multiple tasks during overlapping periods of time.
+- It helps applications perform multiple operations efficiently.
+- Instead of waiting for one task to finish, other tasks can make progress.
+
+---------------------------------------------------------------------------------------------------------
+
+Sequential vs Concurrent Execution
+Sequential Execution
+- Tasks execute one after another in a specific order.
+- The next task starts after the previous task finishes.
+- It may increase the total execution time when tasks are independent.
+Concurrent Execution
+- Multiple tasks can make progress during overlapping periods.
+- Tasks do not always need to wait for one another.
+- It can improve application responsiveness and resource utilization.
+
+--------------------------------------------------------------------------------
+
+concurrency vs paralleism

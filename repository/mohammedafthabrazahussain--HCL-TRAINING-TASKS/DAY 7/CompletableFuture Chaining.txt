@@ -1,0 +1,2 @@
+CompletableFuture Chaining
+CompletableFuture chaining allows multiple operations to be connected and executed one after another. The result of one operation can be passed to the next operation for further processing. It helps organize asynchronous tasks without manually managing each operation. Common chaining methods include thenApply(), thenAccept(), and thenRun().

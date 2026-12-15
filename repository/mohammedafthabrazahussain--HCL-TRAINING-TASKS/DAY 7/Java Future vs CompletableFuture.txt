@@ -1,0 +1,21 @@
+Java Future vs CompletableFuture
+1. Java Future
+- Future is used to execute tasks asynchronously.
+- It submits a task and starts its execution in the background.
+- To get the result, we use the get() method.
+- The get() method blocks the main thread until the result is available.
+- It waits until the task is completed.
+
+2. CompletableFuture
+- CompletableFuture is used to execute tasks asynchronously without blocking the main thread.
+- It uses callback functions to process the result.
+- It supports chaining multiple operations.
+- It uses methods like thenApply(), thenAccept(), and handle().
+- It allows multiple asynchronous operations to be connected and executed.
+
+Difference Between Future and CompletableFuture
+Future	CompletableFuture
+Uses get() to get the result.	Uses callback functions.
+Blocking approach.	Supports non-blocking operations.
+Does not support easy chaining.	Supports chaining operations.
+Basic asynchronous processing.	Advanced asynchronous processing.

@@ -1,0 +1,52 @@
+Java - callable
+
+callable is a functional interface introduced in java 5
+it belongs to the java.uil.concurrent package
+callable is used to execute a task that returns a result.
+it contains a single abstract method called call()
+the call() method can return a value and throw checked exceptions
+callable tasks are commonly executed using executorService. 
+
+
+ExecutorService
+
+What is ExecutorService?
+
+ExecutorService is an interface in Java that manages the execution of asynchronous tasks.
+
+Key points:
+
+It manages worker threads.
+
+It executes submitted Runnable and Callable tasks.
+
+It can reuse worker threads.
+
+It provides methods such as execute(), submit() and shutdown().
+
+It avoids manually creating a new Thread object for every task.
+
+ isDone()
+checks whether the submitted task has completed
+returns a Boolean value(true or false)
+does not wait for the task to finish
+true - task completed
+
+get()
+retrives the actual result returned by the callable task
+if the task is still running, it wats until the task completes
+returns the actual result, such as inteer, string, etc.blocks the calling thread until the result is available
+
+cancel()
+attemots to cancel a submitted task
+cancel(true) - attempts to interrupt a running task
+cancel(false) - Does not interrupt an already-running task
+returns true if cancellation succeeds
+
+iscancelled()
+checks whether the task was successfully cancelled
+returns a Boolean(true or false)
+
+____ 
+
+So there are 48+ API in that only 8-10 are important, we use those api's based on the requirements.

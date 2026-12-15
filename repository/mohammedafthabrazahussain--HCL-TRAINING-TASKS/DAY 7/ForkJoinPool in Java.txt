@@ -1,0 +1,6 @@
+ForkJoinPool in Java
+- ForkJoinPool is used to manage and execute multiple tasks using a pool of threads.
+- Tasks are submitted to the ForkJoinPool for execution.
+- Multiple threads execute the tasks at the same time.
+- If the number of tasks is greater than the number of available threads, the remaining tasks wait until a thread becomes available.
+- It helps execute tasks efficiently.

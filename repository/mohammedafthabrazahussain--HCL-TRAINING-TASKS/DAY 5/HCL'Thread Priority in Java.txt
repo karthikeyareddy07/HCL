@@ -1,0 +1,14 @@
+Thread Priority in Java
+1. What is Thread Priority?
+- Thread priority tells the JVM which thread should get preference for execution.
+- Java thread priority ranges from 1 to 10.
+- Higher priority threads may get more preference, but execution order is not guaranteed.
+2. Types of Thread Priority
+Priority	Value	Meaning
+Minimum Priority	1	Lowest priority
+Normal Priority	5	Default priority
+Maximum Priority	10	Highest priority
+
+3. Important Methods
+- getPriority() – Gets the priority of a thread.
+- setPriority() – Sets the priority of a thread.

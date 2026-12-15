@@ -1,0 +1,72 @@
+- Callable is a functional interface introduced in Java 5.
+- It belongs to the java.util.concurrent package.
+- Callable is used to execute a task that returns a result.
+- It contains a single abstract method called call().
+- The call() method can return a value and throw checked exceptions.
+- Callable tasks are commonly executed using ExecutorService.
+
+------------------------------------------------------------------------------------
+
+What is ExecutorService?
+ExecutorService is an interface in Java that manages the execution of asynchronous tasks.
+Key points:
+• It manages worker threads.
+• It executes submitted Runnable and Callable tasks.
+• It can reuse worker threads.
+• It provides methods such as execute(), submit() and shutdown().
+• It avoids manually creating a new Thread object for every task.
+
+---------------------------------------------------------------------------------------------
+
+isDone() 
+- checks whether the submitted task has completed
+-Returns a boolean value (ture or false)
+-does not wait for thet task to finish
+-true -> task completed
+
+get()
+-retrives the actual result returned by the callable task
+-if the task is still running it waits until the task completes
+-returns the actual result,such as larger , string etc,
+-block the calling thread until the result is avilable
+
+--------------------------------------------------------------------------------------------
+import java.util.concurrent.*;
+
+class Student {
+    int id;
+    String name;
+    int marks;
+
+    Student(int id, String name, int marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Student s1 = new Student(1, "Likhita", 90);
+        Student s2 = new Student(2, "Navyatha", 95);
+
+        ExecutorService executor =
+                Executors.newFixedThreadPool(2);
+
+        executor.execute(() -> {
+            System.out.println("Student: " + s1.name);
+            System.out.println("Marks: " + s1.marks);
+        });
+
+        executor.execute(() -> {
+            System.out.println("Student: " + s2.name);
+            System.out.println("Marks: " + s2.marks);
+        });
+
+        executor.shutdown();
+    }
+}
+
+---------------------------------------------------------------------------------------------------------------
+

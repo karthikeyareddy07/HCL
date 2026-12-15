@@ -1,0 +1,26 @@
+i want exact content in trext
+What is Optional?
+Optional is a class introduced in Java 8.
+
+It represents a value that may or may not be present.
+
+It helps avoid unnecessary NullPointerException.
+
+It provides methods to handle missing values safely.
+
+Methods
+Method
+
+Explanation
+
+Optional.of()
+
+Creates an Optional with a non-null value.
+
+Optional.ofNullable()
+
+Creates an Optional that can contain null or a value.
+
+Optional.empty()
+
+Creates an empty Optional object.

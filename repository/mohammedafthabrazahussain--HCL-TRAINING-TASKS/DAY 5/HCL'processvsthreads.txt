@@ -1,0 +1,47 @@
+understamdfinv'
+Processes vs Threads
+1. Process
+A process is a program that is running.
+
+Every process has its own code, data, files, registers and stack.
+
+Each process works independently.
+
+Example: Opening Chrome and Notepad creates two separate processes.
+
+2. Thread
+A thread is a small part of a process.
+
+Multiple threads can run inside one process.
+
+Threads share code, data and files.
+
+Each thread has its own registers and stack.
+
+Example: In Chrome, one thread loads a webpage while another plays audio.
+
+3. Difference Between Process and Thread
+Process
+
+Thread
+
+Independent program.
+
+Part of a process.
+
+Has separate memory.
+
+Shares memory with other threads.
+
+Has its own code, data and files.
+
+Shares code, data and files.
+
+More heavyweight.
+
+More lightweight.
+
+Easy way to remember
+Process = Running program.
+
+Thread = Small task inside a process.

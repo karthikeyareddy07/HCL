@@ -1,0 +1,24 @@
+# Topics Covered
+- CompletableFuture for asynchronous programming
+- runAsync() and supplyAsync()
+- thenApply(), thenCombine(), and thenAccept()
+- allOf() and join()
+
+# CompletableFuture
+CompletableFuture represents a result that may become available later. Its methods let a program start asynchronous work and compose follow-up tasks without manually managing each thread.
+
+- runAsync() runs a task that does not return a result and produces a CompletableFuture<Void>.
+- supplyAsync() runs a task that returns a result.
+- thenApply() transforms a completed result.
+- thenCombine() combines the results of two independent futures after both complete.
+- thenAccept() consumes a result without returning another value.
+- allOf() completes after all supplied futures complete.
+- join() waits for completion and returns the result. If the task fails, join() throws an unchecked CompletionException.
+
+# Example: Food Order Total
+day7.java calculates a food price with 5% tax while independently obtaining the delivery charge. It combines both results and prints the total. The order-preparation message may appear at any time because it runs asynchronously.
+
+# Java Evolution and Local Variable Type Inference
+- Java evolves to improve developer productivity while retaining static typing and platform independence.
+- The var keyword, introduced in Java 10, lets the compiler infer the type of a local variable from its initializer.
+- var is limited to local variables with an initializer; it does not make Java dynamically typed.

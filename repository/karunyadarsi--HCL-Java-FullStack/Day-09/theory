@@ -1,0 +1,31 @@
+What is Git?
+
+-Git is a Distributed Version Control System (DVCS).
+-It helps developers track changes in source code.
+-Multiple developers can work on the same project.
+-Developers can maintain different versions of a project.
+-It helps recover previous versions of code.
+========================================================================================
+Command                  Purpose
+git init                 Initialize a repository
+git clone                Copy a remote repository
+git status               Check file changes
+git add                  Stage changes
+git commit               Save changes locally
+git push                 Upload commits to remote
+git pull                 Fetch and integrate remote changes
+git log                  View commit history
+git branch               Manage branches
+git merge                Combine branches
+=========================================================================================
+What is Apache Maven?
+
+Apache Maven is a build automation and dependency management tool used primarily for Java projects.
+Without Maven:
+-We manually download external JAR files.
+-We manually configure libraries.
+-We manage compilation and packaging ourselves.
+With Maven:
+-Dependencies are managed through pom.xml.
+-Maven downloads required libraries.
+-Maven automates compilation, testing and packaging.

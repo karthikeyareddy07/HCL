@@ -1,0 +1,2 @@
+supplyAsync()
+The supplyAsync() method is used to execute tasks asynchronously and return a result. It accepts a Supplier functional interface that provides a return value. It returns a CompletableFuture

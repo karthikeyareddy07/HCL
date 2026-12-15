@@ -1,0 +1,25 @@
+Operation	Purpose	When to Use
+
+supplyAsync()	Creates an asynchronous task that returns a value.	To start async operations.
+runAsync()	Creates an asynchronous task that does not return a value.	For background operations.
+thenApply()	Transforms the result.	For data conversion.
+thenCompose()	Chains asynchronous operations.	For dependent async calls.
+thenCombine()	Combines two results.	For parallel data aggregation.
+allOf()	Waits for all tasks to complete.	For batch operations.
+anyOf()	Returns when the first task completes.	For racing operations.
+handle()	Handles both success and failure.	For recovery logic.
+exceptionally()	Handles failures only.	For fallback values.
+orTimeout()	Fails if the task takes too long.	To prevent hanging.
+
+Return Types
+Operation	Returns
+supplyAsync()	CompletableFuture<T>
+runAsync()	CompletableFuture<Void>
+thenApply()	CompletableFuture<R>
+thenCompose()	CompletableFuture<R>
+thenCombine()	CompletableFuture<V>
+allOf()	CompletableFuture<Void>
+anyOf()	CompletableFuture<Object>
+handle()	CompletableFuture<R>
+exceptionally()	CompletableFuture<T>
+orTimeout()	CompletableFuture<T>
