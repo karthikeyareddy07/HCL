@@ -25,7 +25,6 @@ public class ParallelOrderBilling {
             return food + charge;
         });
 
-        // Wait for both display and totalprice futures to complete
         CompletableFuture.allOf(display, totalprice).join();
         System.out.println("Total bill amount: " + totalprice.join());
     }

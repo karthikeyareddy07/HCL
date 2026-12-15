@@ -1,4 +1,4 @@
-public class sleep {
+public class ThreadSleepDemo {
     public static void main(String[] args) {
         Thread countdown = new Thread(() -> {
             for (int seconds = 3; seconds > 0; seconds--) {

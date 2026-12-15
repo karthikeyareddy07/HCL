@@ -30,7 +30,7 @@ class Order {
     }
 }
 
-public class ecommerce {
+public class EcommerceOrderAnalytics {
     public static void main(String[] args) {
 
         List<Order> orders = Arrays.asList(
@@ -42,19 +42,16 @@ public class ecommerce {
             new Order(106, "Teja", "Bag", "Fashion", 2000, "Pending", "Hyderabad")
         );
 
-        // 1. Filter orders based on amount and status
         System.out.println("\n1. FILTER ORDERS:");
         orders.stream()
               .filter(o -> o.amount > 5000 && o.status.equals("Delivered"))
               .forEach(System.out::println);
 
-        // 2. Sort orders by amount
         System.out.println("\n2. SORT BY AMOUNT:");
         orders.stream()
               .sorted(Comparator.comparingDouble(o -> o.amount))
               .forEach(System.out::println);
 
-        // 3. Highest and Lowest order amounts
         System.out.println("\n3. HIGHEST AND LOWEST:");
         double highest = orders.stream()
                 .mapToDouble(o -> o.amount)
@@ -67,7 +64,6 @@ public class ecommerce {
         System.out.println("Highest: " + highest);
         System.out.println("Lowest: " + lowest);
 
-        // 4. Calculate total sales
         System.out.println("\n4. TOTAL SALES:");
         double total = orders.stream()
                 .mapToDouble(o -> o.amount)
@@ -75,12 +71,10 @@ public class ecommerce {
 
         System.out.println("Total Sales: " + total);
 
-        // 5. Count number of orders
         System.out.println("\n5. TOTAL ORDERS:");
         long count = orders.stream().count();
         System.out.println("Number of Orders: " + count);
 
-        // 6. Group orders by category
         System.out.println("\n6. GROUP BY CATEGORY:");
         Map<String, List<Order>> categoryGroup =
                 orders.stream()
@@ -89,7 +83,6 @@ public class ecommerce {
         categoryGroup.forEach((key, value) ->
                 System.out.println(key + " : " + value));
 
-        // Group orders by city
         System.out.println("\nGROUP BY CITY:");
         Map<String, List<Order>> cityGroup =
                 orders.stream()
@@ -98,7 +91,6 @@ public class ecommerce {
         cityGroup.forEach((key, value) ->
                 System.out.println(key + " : " + value));
 
-        // 7. Calculate average order amount
         System.out.println("\n7. AVERAGE ORDER AMOUNT:");
         double average = orders.stream()
                 .mapToDouble(o -> o.amount)
@@ -106,7 +98,6 @@ public class ecommerce {
 
         System.out.println("Average: " + average);
 
-        // 8. Count orders by status using Collectors
         System.out.println("\n8. COUNT BY STATUS:");
         Map<String, Long> statusCount =
                 orders.stream()

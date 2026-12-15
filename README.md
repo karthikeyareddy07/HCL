@@ -5,9 +5,9 @@ Exercises are grouped by submission date. Compile and run one exercise at a time
 | Date | Topics |
 | --- | --- |
 | 16-11 | Calculator, employee streams, array consumers, functional-interface order processing |
-| 17-11 | E-commerce streams, lambda operations, shopping-cart pricing |
+| 17-11 | E-commerce streams (`EcommerceOrderAnalytics`), lambda operations, shopping-cart pricing |
 | 18-11 | Employee streams and Java date/time |
-| 19-11 | Thread sleep and optional contact lookup |
+| 19-11 | Thread sleep (`ThreadSleepDemo`) and optional contact lookup |
 | 20-11 | Coordinating order-processing threads |
 | 25-11 | Executor service, futures, and student results |
 | 26-11 | Asynchronous order billing |
