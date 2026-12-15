@@ -13,4 +13,6 @@ Exercises are grouped by submission date. Compile and run one exercise at a time
 | 26-11 | Asynchronous order billing |
 | 27-11 | Asynchronous order completion |
 
+The supplied references also contain a generics and try-with-resources topic, but do not identify its class date. Its original example is in `undated/GenericsAndAutoCloseable.java`; move it into a dated folder only after confirming the date.
+
 The `repository/` folder is an attributed reference archive. Its source inventory and duplicate/exclusion reports are in `repository/SOURCES.csv`, `repository/DUPLICATES.csv`, and `repository/OMITTED.csv`. Referenced code is not original coursework; preserve its attribution and check redistribution permissions.
