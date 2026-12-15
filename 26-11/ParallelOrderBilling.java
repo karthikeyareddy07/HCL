@@ -1,6 +1,6 @@
 import java.util.concurrent.CompletableFuture;
 
-public class Main {
+public class ParallelOrderBilling {
     public static void main(String[] args) {
 
         CompletableFuture<Integer> foodprice = CompletableFuture.supplyAsync(() -> {

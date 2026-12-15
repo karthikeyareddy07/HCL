@@ -26,7 +26,7 @@ class Employee {
     }
 }
 
-public class Main{
+public class EmployeeStream{
     public static void main(String[] args){
         List<Employee> employees =Arrays.asList(
              new Employee(1, "Ravi", "IT", 50000),

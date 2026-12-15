@@ -24,7 +24,7 @@ class Employee {
     }
 }
 
-public class Main {
+public class EmployeeMain {
     public static void main(String[] args) {
         List<Employee> employees = Arrays.asList(
                 new Employee(1, "Ravi", "IT", 50000),
