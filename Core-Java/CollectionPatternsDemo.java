@@ -1,6 +1,7 @@
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -33,12 +34,15 @@ public class CollectionPatternsDemo {
         }
 
         readingList.sort(Comparator.comparingDouble(book -> book.price));
+        List<Book> sortedBySku = new ArrayList<>(readingList);
+        Collections.sort(sortedBySku);
         checkoutQueue.offer("Asha");
         checkoutQueue.offer("Dev");
 
         System.out.println("Unique titles: " + uniqueTitles);
         System.out.println("Copies by SKU: " + copiesBySku);
         System.out.println("Filtered and sorted books: " + readingList);
+        System.out.println("Books sorted by SKU: " + sortedBySku);
         System.out.println("Next in checkout queue: " + checkoutQueue.poll());
     }
 

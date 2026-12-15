@@ -1,22 +1,27 @@
+import java.math.BigDecimal;
+
 public class EncapsulatedAccountDemo {
     public static void main(String[] args) {
-        Account account = new Account("A-104", 250.00);
-        account.deposit(75.50);
-        account.withdraw(40.00);
+        Account account = new Account("A-104", new BigDecimal("250.00"));
+        account.deposit(new BigDecimal("75.50"));
+        account.withdraw(new BigDecimal("40.00"));
 
         System.out.println("Account: " + account.getAccountNumber());
-        System.out.printf("Balance: %.2f%n", account.getBalance());
+        System.out.println("Balance: " + account.getBalance());
     }
 
     private static final class Account {
         private final String accountNumber;
-        private double balance;
+        private BigDecimal balance;
 
-        private Account(String accountNumber, double openingBalance) {
+        private Account(String accountNumber, BigDecimal openingBalance) {
             if (accountNumber == null || accountNumber.trim().isEmpty()) {
                 throw new IllegalArgumentException("Account number is required.");
             }
-            if (openingBalance < 0) {
+            if (openingBalance == null) {
+                throw new IllegalArgumentException("Opening balance is required.");
+            }
+            if (openingBalance.signum() < 0) {
                 throw new IllegalArgumentException("Opening balance cannot be negative.");
             }
             this.accountNumber = accountNumber;
@@ -27,26 +32,26 @@ public class EncapsulatedAccountDemo {
             return accountNumber;
         }
 
-        private double getBalance() {
+        private BigDecimal getBalance() {
             return balance;
         }
 
-        private void deposit(double amount) {
+        private void deposit(BigDecimal amount) {
             requirePositiveAmount(amount);
-            balance += amount;
+            balance = balance.add(amount);
         }
 
-        private void withdraw(double amount) {
+        private void withdraw(BigDecimal amount) {
             requirePositiveAmount(amount);
-            if (amount > balance) {
+            if (amount.compareTo(balance) > 0) {
                 throw new IllegalStateException("Insufficient funds.");
             }
-            balance -= amount;
+            balance = balance.subtract(amount);
         }
 
-        private static void requirePositiveAmount(double amount) {
-            if (!Double.isFinite(amount) || amount <= 0) {
-                throw new IllegalArgumentException("Amount must be positive and finite.");
+        private static void requirePositiveAmount(BigDecimal amount) {
+            if (amount == null || amount.signum() <= 0) {
+                throw new IllegalArgumentException("Amount must be positive.");
             }
         }
     }

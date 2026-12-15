@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -13,7 +14,7 @@ public class StudentResultsExecutor {
                 new Student("Kiran", 73, 82, 79),
                 new Student("Meera", 95, 89, 93));
         ExecutorService executor = Executors.newFixedThreadPool(2);
-        List<Future<StudentResult>> results = new java.util.ArrayList<>();
+        List<Future<StudentResult>> results = new ArrayList<>();
 
         try {
             for (Student student : students) {
@@ -44,10 +45,22 @@ public class StudentResultsExecutor {
         private final int thirdMark;
 
         private Student(String name, int firstMark, int secondMark, int thirdMark) {
+            if (name == null || name.trim().isEmpty()) {
+                throw new IllegalArgumentException("Student name is required.");
+            }
+            validateMark(firstMark);
+            validateMark(secondMark);
+            validateMark(thirdMark);
             this.name = name;
             this.firstMark = firstMark;
             this.secondMark = secondMark;
             this.thirdMark = thirdMark;
+        }
+
+        private static void validateMark(int mark) {
+            if (mark < 0 || mark > 100) {
+                throw new IllegalArgumentException("Marks must be between 0 and 100.");
+            }
         }
 
         private int total() {

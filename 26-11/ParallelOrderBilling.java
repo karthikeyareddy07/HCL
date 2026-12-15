@@ -1,31 +1,30 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.concurrent.CompletableFuture;
 
 public class ParallelOrderBilling {
     public static void main(String[] args) {
-
-        CompletableFuture<Integer> foodprice = CompletableFuture.supplyAsync(() -> {
+        CompletableFuture<BigDecimal> foodPrice = CompletableFuture.supplyAsync(() -> {
             System.out.println("Calculating food price...");
-            return 490;
+            return new BigDecimal("490.00");
         });
 
-        CompletableFuture<Double> finalprice = foodprice.thenApply(price -> {
-            return price + (price * 5 / 100.0);
-        });
+        CompletableFuture<BigDecimal> finalPrice = foodPrice.thenApply(price ->
+                price.multiply(new BigDecimal("1.05")).setScale(2, RoundingMode.HALF_UP));
 
-        CompletableFuture<Void> display = finalprice.thenAccept(amount -> {
+        CompletableFuture<Void> display = finalPrice.thenAccept(amount -> {
             System.out.println("Food price after 5% tax: " + amount);
         });
 
-        CompletableFuture<Double> delivery = CompletableFuture.supplyAsync(() -> {
+        CompletableFuture<BigDecimal> delivery = CompletableFuture.supplyAsync(() -> {
             System.out.println("Adding delivery charges...");
-            return 50.0;
+            return new BigDecimal("50.00");
         });
 
-        CompletableFuture<Double> totalprice = finalprice.thenCombine(delivery, (food, charge) -> {
-            return food + charge;
-        });
+        CompletableFuture<BigDecimal> totalPrice =
+                finalPrice.thenCombine(delivery, BigDecimal::add);
 
-        CompletableFuture.allOf(display, totalprice).join();
-        System.out.println("Total bill amount: " + totalprice.join());
+        CompletableFuture.allOf(display, totalPrice).join();
+        System.out.println("Total bill amount: " + totalPrice.join());
     }
 }

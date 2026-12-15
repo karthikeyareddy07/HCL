@@ -1,9 +1,11 @@
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class OrderLifecycle {
     public static void main(String[] args) {
         CountDownLatch orderPlaced = new CountDownLatch(1);
         CountDownLatch foodPrepared = new CountDownLatch(1);
+        AtomicBoolean preparationSucceeded = new AtomicBoolean(false);
 
         Thread placement = new Thread(() -> {
             System.out.println("Order received");
@@ -14,6 +16,7 @@ public class OrderLifecycle {
             try {
                 orderPlaced.await();
                 System.out.println("Restaurant prepared the food");
+                preparationSucceeded.set(true);
             } catch (InterruptedException exception) {
                 Thread.currentThread().interrupt();
             } finally {
@@ -24,7 +27,11 @@ public class OrderLifecycle {
         Thread delivery = new Thread(() -> {
             try {
                 foodPrepared.await();
-                System.out.println("Order delivered");
+                if (preparationSucceeded.get()) {
+                    System.out.println("Order delivered");
+                } else {
+                    System.out.println("Delivery cancelled because preparation did not complete.");
+                }
             } catch (InterruptedException exception) {
                 Thread.currentThread().interrupt();
             }

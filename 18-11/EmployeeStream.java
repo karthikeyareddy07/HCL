@@ -1,83 +1,68 @@
+import java.util.Arrays;
+import java.util.DoubleSummaryStatistics;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
-import java.util.*;
-class Employee {
+public class EmployeeStream {
+    public static void main(String[] args) {
+        List<Employee> employees = Arrays.asList(
+                new Employee(11, "Anika", "Engineering", 72000),
+                new Employee(12, "Dev", "Design", 64000),
+                new Employee(13, "Mira", "Engineering", 81000),
+                new Employee(14, "Rohan", "Support", 52000),
+                new Employee(15, "Leena", "Design", 68000));
 
-    int id;
-    String name;
-    String department;
-    double salary;
+        Map<String, Long> departmentCounts = employees.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+        System.out.println("Employees per department: " + departmentCounts);
 
-    Employee(int id, String name,
-             String department, double salary) {
+        Map<String, Double> averageSalaryByDepartment = employees.stream()
+                .collect(Collectors.groupingBy(
+                        Employee::getDepartment,
+                        Collectors.averagingDouble(Employee::getSalary)));
+        System.out.println("Average salary by department: " + averageSalaryByDepartment);
 
-        this.id = id;
-        this.name = name;
-        this.department = department;
-        this.salary = salary;
+        Map<Boolean, List<Employee>> salaryBands = employees.stream()
+                .collect(Collectors.partitioningBy(employee -> employee.getSalary() >= 70000));
+        System.out.println("At least 70000: " + salaryBands.get(true));
+        System.out.println("Below 70000: " + salaryBands.get(false));
+
+        DoubleSummaryStatistics salarySummary = employees.stream()
+                .collect(Collectors.summarizingDouble(Employee::getSalary));
+        System.out.println("Salary summary: " + salarySummary);
+
+        Optional<Employee> highestPaid = employees.stream()
+                .max((first, second) -> Double.compare(first.getSalary(), second.getSalary()));
+        highestPaid.ifPresent(employee -> System.out.println("Highest paid: " + employee));
     }
 
-    @Override
-    public String toString() {
+    private static final class Employee {
+        private final int id;
+        private final String name;
+        private final String department;
+        private final double salary;
 
-        return "ID: " + id +
-               ", Name: " + name +
-               ", Department: " + department +
-               ", Salary: " + salary;
+        private Employee(int id, String name, String department, double salary) {
+            this.id = id;
+            this.name = name;
+            this.department = department;
+            this.salary = salary;
+        }
+
+        private String getDepartment() {
+            return department;
+        }
+
+        private double getSalary() {
+            return salary;
+        }
+
+        @Override
+        public String toString() {
+            return "Employee{id=" + id + ", name='" + name
+                    + "', department='" + department + "', salary=" + salary + "}";
+        }
     }
 }
-
-public class EmployeeStream{
-    public static void main(String[] args){
-        List<Employee> employees =Arrays.asList(
-             new Employee(1, "Ravi", "IT", 50000),
-            new Employee(2, "Raj", "HR", 30000),
-            new Employee(3, "Kiran", "IT", 70000),
-            new Employee(4, "Arjun", "Finance", 45000),
-            new Employee(5, "Sai", "HR", 60000)
-        );
-        
-         employees.stream()
-                   .filter(e->e.salary>40000)
-                   .forEach(System.out::println);
-        
-
-         employees.stream()
-           .map(e->e.name.toUpperCase())
-           .forEach(System.out::println);
-
-         employees.stream()
-                 .sorted(Comparator.comparingDouble((Employee e)->e.salary).reversed())
-                  .forEach(System.out::println);
-
-         employees.stream()
-               .map(e->e.department)
-               .distinct()
-                .forEach(System.out::println);
-
-
-         employees.stream()
-           .peek(e-> System.out.println(" processing of name: "+ e.name))
-            .forEach(System.out::println);
-
-         double totalsalary = employees.stream()
-             .map(e->e.salary)
-             .reduce(0.0,(a,b)-> a+b);
-
-             System.out.println(totalsalary);
-
-         boolean result = employees.stream()
-         .allMatch(e->e.salary>6000);
-        System.out.println(result);
-
-
-     long count = employees.stream()
-     .filter(e->e.salary>40000)
-     .count();
-
-     System.out.println(count);
-
-
-    }
-    
-    
-    }

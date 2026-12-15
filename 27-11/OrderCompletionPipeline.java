@@ -3,7 +3,8 @@ import java.util.concurrent.CompletionException;
 
 public class OrderCompletionPipeline {
     public static void main(String[] args) {
-        CompletableFuture<String> orderStatus = findOrder(704)
+        int quantity = args.length == 0 ? 2 : Integer.parseInt(args[0]);
+        CompletableFuture<String> orderStatus = findOrder(704, quantity)
                 .thenCompose(OrderCompletionPipeline::reserveInventory)
                 .thenApply(order -> "Order " + order.id + " for "
                         + order.item + " is ready for delivery.")
@@ -12,12 +13,16 @@ public class OrderCompletionPipeline {
         System.out.println(orderStatus.join());
     }
 
-    private static CompletableFuture<Order> findOrder(int orderId) {
-        return CompletableFuture.supplyAsync(() -> new Order(orderId, "Wireless keyboard", 2));
+    private static CompletableFuture<Order> findOrder(int orderId, int quantity) {
+        return CompletableFuture.supplyAsync(
+                () -> new Order(orderId, "Wireless keyboard", quantity));
     }
 
     private static CompletableFuture<Order> reserveInventory(Order order) {
         return CompletableFuture.supplyAsync(() -> {
+            if (order.quantity <= 0) {
+                throw new IllegalArgumentException("Requested quantity must be positive.");
+            }
             if (order.quantity > 5) {
                 throw new IllegalStateException("Requested quantity is unavailable");
             }

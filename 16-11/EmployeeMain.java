@@ -1,6 +1,7 @@
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 class Employee {
     int id;
@@ -41,7 +42,7 @@ public class EmployeeMain {
 
         System.out.println("\nEmployee names in uppercase:");
         employees.stream()
-                .map(employee -> employee.name.toUpperCase())
+                .map(employee -> employee.name.toUpperCase(Locale.ROOT))
                 .forEach(System.out::println);
 
         System.out.println("\nEmployees sorted by salary:");

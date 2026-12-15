@@ -1,8 +1,12 @@
 public class ExceptionHandlingDemo {
     public static void main(String[] args) {
+        attemptBooking(3, 2);
+        attemptBooking(0, 2);
+    }
+
+    private static void attemptBooking(int seatsRequested, int seatsAvailable) {
         try {
-            confirmBooking(3, 2);
-            confirmBooking(0, 2);
+            confirmBooking(seatsRequested, seatsAvailable);
         } catch (SeatUnavailableException exception) {
             System.out.println("Booking declined: " + exception.getMessage());
         } catch (IllegalArgumentException exception) {
@@ -17,6 +21,9 @@ public class ExceptionHandlingDemo {
         if (seatsRequested <= 0) {
             throw new IllegalArgumentException("At least one seat is required.");
         }
+        if (seatsAvailable < 0) {
+            throw new IllegalArgumentException("Available seats cannot be negative.");
+        }
         if (seatsRequested > seatsAvailable) {
             throw new SeatUnavailableException(seatsRequested, seatsAvailable);
         }
@@ -24,6 +31,8 @@ public class ExceptionHandlingDemo {
     }
 
     private static final class SeatUnavailableException extends Exception {
+        private static final long serialVersionUID = 1L;
+
         private SeatUnavailableException(int requested, int available) {
             super("requested " + requested + ", only " + available + " available");
         }

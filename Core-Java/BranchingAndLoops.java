@@ -1,8 +1,9 @@
 public class BranchingAndLoops {
     public static void main(String[] args) {
-        int[] scores = {82, 59, 94, 0, 76};
+        int[] scores = {82, 59, 94, 0, 76, -1};
         int passed = 0;
         int total = 0;
+        int validScores = 0;
 
         for (int score : scores) {
             if (score < 0 || score > 100) {
@@ -14,12 +15,18 @@ public class BranchingAndLoops {
             }
 
             total += score;
+            validScores++;
             if (score >= 60) {
                 passed++;
             }
         }
 
-        int average = total / scores.length;
+        if (validScores == 0) {
+            System.out.println("No valid scores were provided.");
+            return;
+        }
+
+        int average = total / validScores;
         String result;
         switch (average / 10) {
             case 10:

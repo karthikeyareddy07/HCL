@@ -4,7 +4,7 @@ public class ThreadSleepDemo {
             for (int seconds = 3; seconds > 0; seconds--) {
                 System.out.println("Starting in " + seconds);
                 try {
-                    Thread.sleep(500);
+                    Thread.sleep(1000);
                 } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
                     return;

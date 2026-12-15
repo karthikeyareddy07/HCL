@@ -11,8 +11,8 @@ public class CartOrderProcessor {
     public static void main(String[] args) {
         String customer = "Asha";
         int customerAge = 21;
-        int quantity = 2;
-        BigDecimal unitPrice = new BigDecimal("749.50");
+        int quantity = 1;
+        BigDecimal unitPrice = new BigDecimal("749.55");
 
         Predicate<Integer> mayPlaceOrder = age -> age >= 18;
         Function<BigDecimal, BigDecimal> applyDiscount =
@@ -28,7 +28,7 @@ public class CartOrderProcessor {
         }
 
         BigDecimal subtotal = unitPrice.multiply(BigDecimal.valueOf(quantity));
-        BigDecimal discount = applyDiscount.apply(subtotal);
+        BigDecimal discount = applyDiscount.apply(subtotal).setScale(2, RoundingMode.HALF_UP);
         BigDecimal total = subtotal.subtract(discount).setScale(2, RoundingMode.HALF_UP);
 
         confirmOrder.accept(customer);
