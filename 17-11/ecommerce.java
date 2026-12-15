@@ -30,7 +30,7 @@ class Order {
     }
 }
 
-public class Main {
+public class ecommerce {
     public static void main(String[] args) {
 
         List<Order> orders = Arrays.asList(
